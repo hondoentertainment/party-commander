@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent, within, waitFor } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { PartyProvider } from '../../state/PartyContext'
-import { BudgetPage } from '../ModulePages'
+import { BudgetPage } from '../modules/BudgetPage'
 
 function BudgetPageWithProviders() {
   return (

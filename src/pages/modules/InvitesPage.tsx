@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { formatPartyDate } from '../../services/runOfNight'
 import { useParty } from '../../state/PartyContext'
 import { Button } from '../../components/ui/Button'
 import { Card, CardTitle } from '../../components/ui/Card'
@@ -23,7 +24,7 @@ export function InvitesPage() {
 
   const shareMessage = [
     `You're invited to ${state.core.name || 'our party'}!`,
-    state.core.date ? `When: ${state.core.date}` : null,
+    state.core.date ? `When: ${formatPartyDate(state.core.date)}` : null,
     state.core.location ? `Where: ${state.core.location}` : null,
     state.invites.messageTemplates.arrival ? `Arrival: ${state.invites.messageTemplates.arrival}` : null,
     state.music.mainLink ? `Music: ${state.music.mainLink}` : null,
@@ -37,7 +38,7 @@ export function InvitesPage() {
   const hostBrief = [
     `Party: ${state.core.name || 'Untitled'}`,
     `Theme: ${state.core.theme === 'Custom' ? state.core.customTheme || 'Custom' : state.core.theme}`,
-    `Date: ${state.core.date || 'TBD'}`,
+    `Date: ${formatPartyDate(state.core.date) || 'TBD'}`,
     `Location: ${state.core.location || 'TBD'}`,
     `Guest count: ${state.invites.guestCount}`,
     '',

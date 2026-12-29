@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { PartyProvider } from '../../state/PartyContext'
-import { LeadsPage } from '../ModulePages'
+import { LeadsPage } from '../modules/LeadsPage'
 
 function LeadsPageWithProviders() {
   return (

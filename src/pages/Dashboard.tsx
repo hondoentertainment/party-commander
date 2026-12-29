@@ -23,6 +23,7 @@ import { SectionHeader } from '../components/SectionHeader'
 import { Button } from '../components/ui/Button'
 import { Card, CardHeader, CardTitle } from '../components/ui/Card'
 import { AnimatedList, AnimatedItem } from '../components/ui/AnimatedList'
+import { formatPartyDate } from '../services/runOfNight'
 import { useParty } from '../state/PartyContext'
 import { cn } from '../components/ui/utils'
 
@@ -42,7 +43,7 @@ export function Dashboard() {
         setSearchParams(next, { replace: true })
       })
       .catch(() => {})
-  }, [partyIdFromUrl, switchParty])
+  }, [partyIdFromUrl, switchParty, searchParams, setSearchParams])
 
   const showWelcome = useMemo(
     () => searchParams.get('welcome') === '1' && !welcomeDismissed,
@@ -234,7 +235,7 @@ export function Dashboard() {
                           {nextEvent.name}
                         </p>
                         <p className="text-sm font-medium text-slate-400">
-                          {nextEvent.date}
+                          {formatPartyDate(nextEvent.date)}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 text-sm text-slate-300">

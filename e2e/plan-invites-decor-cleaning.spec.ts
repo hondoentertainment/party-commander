@@ -1,71 +1,16 @@
 import { test, expect } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import { startLocalParty } from './helpers'
 
 /**
  * E2E tests for Plan, Invites, Decor, and Cleaning modules.
- * Uses enterEventScope pattern: Continue locally → Initialize First Event.
+ * Each starts from a party made on this device, with no account.
  * Run with: npx playwright test e2e/plan-invites-decor-cleaning.spec.ts --workers=1
  */
 
-async function enterEventScope(page: Page) {
-  await page.goto('/', { waitUntil: 'networkidle', timeout: 15000 })
-  const continueLocally = page.getByRole('button', { name: 'Continue locally' })
-  const guestBtn = page.getByRole('button', { name: /guest|local|continue without|skip/i }).first()
-  if (await continueLocally.isVisible({ timeout: 8000 }).catch(() => false)) {
-    await continueLocally.click()
-  } else if (await guestBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
-    await guestBtn.click()
-  } else if (await page.getByText(/continue locally|local|guest|offline/i).first().isVisible({ timeout: 2000 }).catch(() => false)) {
-    await page.getByText(/continue locally|local|guest|offline/i).first().click()
-  }
-  await page.waitForLoadState('networkidle')
-  await page.waitForTimeout(800)
-
-  const initFirstBtn = page.locator('button:has-text("Initialize First Event")')
-  const initNewCard = page.locator('div:has-text("Initialize New Event")').first()
-  const createBtn = page.getByRole('button', { name: /create|new.*event|add.*event/i }).first()
-  if (await initFirstBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-    await initFirstBtn.click()
-  } else if (await initNewCard.isVisible({ timeout: 2000 }).catch(() => false)) {
-    await initNewCard.click()
-  } else if (await createBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-    await createBtn.click()
-  }
-  await page.waitForLoadState('networkidle')
-
-  const eventNameInput = page
-    .getByLabel(/event name|party name|title/i)
-    .or(page.getByPlaceholder(/event name|party name/i))
-    .first()
-  if (await eventNameInput.isVisible({ timeout: 3000 }).catch(() => false)) {
-    await eventNameInput.fill('E2E Plan Invites Decor Cleaning ' + Date.now())
-    await page.getByRole('button', { name: /create|submit|save|continue/i }).first().click()
-  }
-  await page.waitForLoadState('networkidle')
-  await page.waitForTimeout(500)
-  try {
-    await page.waitForURL(/\/event\//, { timeout: 15000 })
-  } catch {
-    throw new Error('enterEventScope: never reached /event/ - create flow may have failed')
-  }
-}
-
-function getEventId(page: Page): string {
-  const url = page.url()
-  const match = url.match(/\/event\/([^/?#]+)/)
-  const eventId = match?.[1]
-  if (!eventId) throw new Error('Expected to be at /event/:id after enterEventScope')
-  return eventId
-}
-
 test.describe('Plan page', () => {
-  test.describe.configure({ timeout: 60000 })
-
   test('creates and edits plan items (party concepts)', async ({ page }) => {
-    await enterEventScope(page)
-    const eventId = getEventId(page)
+    const eventId = await startLocalParty(page)
     await page.goto(`/event/${eventId}/plan`)
-    await page.waitForLoadState('networkidle')
 
     await expect(page.getByRole('heading', { name: 'Plan', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Party concepts' })).toBeVisible()
@@ -91,13 +36,9 @@ test.describe('Plan page', () => {
 })
 
 test.describe('Invites page', () => {
-  test.describe.configure({ timeout: 60000 })
-
   test('copy invite link and verify share flow', async ({ page }) => {
-    await enterEventScope(page)
-    const eventId = getEventId(page)
+    const eventId = await startLocalParty(page)
     await page.goto(`/event/${eventId}/invites`)
-    await page.waitForLoadState('networkidle')
 
     await expect(page.getByRole('heading', { name: /invites hub/i })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Share Kit' })).toBeVisible()
@@ -119,13 +60,9 @@ test.describe('Invites page', () => {
 })
 
 test.describe('Decor page', () => {
-  test.describe.configure({ timeout: 60000 })
-
   test('add decor item and edit via Edit button', async ({ page }) => {
-    await enterEventScope(page)
-    const eventId = getEventId(page)
+    const eventId = await startLocalParty(page)
     await page.goto(`/event/${eventId}/decor`)
-    await page.waitForLoadState('networkidle')
 
     await expect(page.getByRole('heading', { name: 'Decor & Ambience' })).toBeVisible()
 
@@ -154,13 +91,9 @@ test.describe('Decor page', () => {
 })
 
 test.describe('Cleaning page', () => {
-  test.describe.configure({ timeout: 60000 })
-
   test('add checklist item and toggle status', async ({ page }) => {
-    await enterEventScope(page)
-    const eventId = getEventId(page)
+    const eventId = await startLocalParty(page)
     await page.goto(`/event/${eventId}/cleaning`)
-    await page.waitForLoadState('networkidle')
 
     await expect(page.getByRole('heading', { name: 'Cleaning & Bathroom' })).toBeVisible()
     await expect(page.getByText(/cleaning phase checklist/i)).toBeVisible()
