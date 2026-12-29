@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { PartyProvider } from '../../state/PartyContext'
-import { DecorPage } from '../ModulePages'
+import { DecorPage } from '../modules/DecorPage'
 
 function DecorPageWithProviders() {
   return (

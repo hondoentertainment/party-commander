@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { cn } from './ui/utils'
 
 interface LogoProps {
@@ -20,6 +21,8 @@ const sizes = {
  * Pure SVG, no external assets needed.
  */
 export function LogoIcon({ size = 'md', className }: Omit<LogoProps, 'wordmark'>) {
+  // Two logos share the page; a shared gradient id would point at the hidden one.
+  const id = useId()
   return (
     <div
       className={cn(
@@ -36,32 +39,32 @@ export function LogoIcon({ size = 'md', className }: Omit<LogoProps, 'wordmark'>
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="logoBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`${id}-logoBg`} x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#064e3b" />
             <stop offset="100%" stopColor="#0f172a" />
           </linearGradient>
-          <linearGradient id="logoCrown" x1="128" y1="120" x2="384" y2="340" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`${id}-logoCrown`} x1="128" y1="120" x2="384" y2="340" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#34d399" />
             <stop offset="50%" stopColor="#10b981" />
             <stop offset="100%" stopColor="#059669" />
           </linearGradient>
-          <linearGradient id="logoBolt" x1="230" y1="200" x2="290" y2="380" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`${id}-logoBolt`} x1="230" y1="200" x2="290" y2="380" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#fbbf24" />
             <stop offset="100%" stopColor="#f59e0b" />
           </linearGradient>
         </defs>
 
         {/* Background */}
-        <rect width="512" height="512" rx="112" fill="url(#logoBg)" />
+        <rect width="512" height="512" rx="112" fill={`url(#${id}-logoBg)`} />
         <rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="rgba(16,185,129,0.15)" strokeWidth="2" />
 
         {/* Crown */}
         <path
           d="M 108 340 L 140 160 L 196 240 L 256 130 L 316 240 L 372 160 L 404 340 Z"
-          fill="url(#logoCrown)"
+          fill={`url(#${id}-logoCrown)`}
           opacity="0.95"
         />
-        <rect x="108" y="328" width="296" height="40" rx="8" fill="url(#logoCrown)" opacity="0.85" />
+        <rect x="108" y="328" width="296" height="40" rx="8" fill={`url(#${id}-logoCrown)`} opacity="0.85" />
 
         {/* Crown jewels */}
         <circle cx="192" cy="290" r="12" fill="#fbbf24" opacity="0.9" />
@@ -71,7 +74,7 @@ export function LogoIcon({ size = 'md', className }: Omit<LogoProps, 'wordmark'>
         {/* Lightning bolt */}
         <path
           d="M 272 175 L 238 270 L 268 270 L 240 370 L 300 255 L 268 255 Z"
-          fill="url(#logoBolt)"
+          fill={`url(#${id}-logoBolt)`}
           opacity="0.95"
         />
 

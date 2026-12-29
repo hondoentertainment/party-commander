@@ -323,7 +323,7 @@ export function TimelinePage() {
             </div>
             {!state.core.date && (
               <p className="mt-3 text-xs text-slate-500">
-                Set your party date in the dashboard to see the countdown.
+                Set the start time on the Plan page to see the countdown.
               </p>
             )}
           </div>

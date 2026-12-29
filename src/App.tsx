@@ -76,7 +76,7 @@ function App() {
                 <Route path="invites" element={<InvitesPage />} />
                 <Route path="leads" element={<LeadsPage />} />
                 <Route path="food" element={<MenuPage />} />
-                <Route path="menu" element={<Navigate to="food" replace />} />
+                <Route path="menu" element={<Navigate to="../food" replace />} />
                 <Route path="drinks" element={<DrinksPage />} />
                 <Route path="decor" element={<DecorPage />} />
                 <Route path="cleaning" element={<CleaningPage />} />

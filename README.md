@@ -1,6 +1,46 @@
 # Party Command Center
 
-## Setup
+A run-the-night app for whoever is hosting. Plan the party, then keep one page open on your phone that says what is due now, who has arrived, and what is running low. It works with no account and keeps everything on your device.
+
+**How it differs from [party-planner](https://github.com/hondoentertainment/party-planner):** party-planner is for the weeks before, with guest pages, RSVPs, and a shared workspace. This one is for the host on the night, and needs no sign-up.
+
+## What it does
+
+- **Live**: a countdown, then the timeline against the clock. Late tasks are split from what is next, with one tap to mark each done. Shows the playlist for this part of the night, the head count with plus-ones, and restock flags that co-hosts see too.
+- **Plan**: name, start time, place, and theme. The start time drives the timeline, calendar exports, and Live.
+- **Timeline, budget, invites, team roles, food, drinks, decor, cleaning, music, games, venue, entry, photos, post-party**: one page each. Any of them can be switched off by an admin.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and choose **Continue locally**. No keys are needed for that. Parties made this way stay in that browser.
+
+## Checks
+
+```bash
+npm run lint
+npm run test:run
+npm run build
+npm run test:e2e   # browser tests; first time: npx playwright install chromium
+```
+
+GitHub runs all four on every pull request.
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `src/services/runOfNight.ts` | What is due, the head count, and the playlist, as plain functions |
+| `src/state/reducer.ts` | Every change to a party |
+| `src/state/PartyContext.tsx` | Loading, saving, and co-host updates |
+| `src/pages/modules/` | One file per page |
+| `server/` | Optional API for other projects; needs the keys in `.env.example` |
+
+## Accounts and sharing (optional)
 
 ### Supabase Auth (Email / Password & Magic Link)
 
@@ -20,7 +60,7 @@
      - Your production URL + `/auth/callback` (e.g. `https://mysite.com/auth/callback`)
    - Set **Site URL** to your app’s base URL (e.g. `http://localhost:5173` for dev, or your production URL).
 
-4. **Profiles table**: Run the migration in `supabase/migrations/001_profiles.sql` via Supabase SQL Editor or CLI.
+4. **Tables**: Run every migration in `supabase/migrations/`, in order, via Supabase SQL Editor or CLI.
 
    **Note**: For production, configure custom SMTP (Auth → Email Templates → SMTP Settings) if you need reliable delivery and branding. Supabase’s built-in email works but has rate limits.
 
@@ -52,87 +92,6 @@
    - `https://your-app.vercel.app/auth/callback`
    - `https://*.vercel.app/auth/callback` (for preview deployments, if your plan supports wildcards)
 
-### Windows PowerShell
+### AI budget tips (optional)
 
-PowerShell 5.1 does not support `&&`. Use the setup script or run commands separately.
-
-```
-npm run setup
-```
-
-Or:
-
-```
-npm install;
-npm install -D tailwindcss @tailwindcss/vite react-router-dom lucide-react date-fns uuid @types/uuid
-```
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Set `VITE_GEMINI_API_KEY` to turn on budget tips. Anything starting with `VITE_` is sent to every visitor's browser, so restrict that key to your site in Google AI Studio.

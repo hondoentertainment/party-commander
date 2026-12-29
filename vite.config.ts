@@ -35,10 +35,6 @@ export default defineConfig(({ mode }) => {
           manualChunks(id) {
             const normalizedId = id.replace(/\\/g, '/')
 
-            if (normalizedId.includes('/src/pages/ModulePages.tsx')) {
-              return 'module-pages'
-            }
-
             if (!normalizedId.includes('/node_modules/')) return undefined
             if (normalizedId.includes('/react/') || normalizedId.includes('/react-dom/')) return 'react-vendor'
             if (normalizedId.includes('/react-router/')) return 'router-vendor'

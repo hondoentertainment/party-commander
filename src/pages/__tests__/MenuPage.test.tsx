@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { PartyProvider } from '../../state/PartyContext'
-import { MenuPage } from '../ModulePages'
+import { MenuPage } from '../modules/MenuPage'
 
 function MenuPageWithProviders() {
   return (

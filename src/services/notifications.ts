@@ -1,3 +1,4 @@
+import { RESTOCK_KEYS, RESTOCK_LABELS } from '../state/restock'
 import type { PartyState, TimelineTask } from '../state/types'
 
 /** Check if the browser supports the Notifications API */
@@ -69,24 +70,19 @@ export function getUpcomingReminders(
   }
 
   // Check restock alerts
-  if (state.live.restockAlerts.ice || state.live.restockAlerts.cups ||
-      state.live.restockAlerts.mixers || state.live.restockAlerts.trash) {
-    const alerts = Object.entries(state.live.restockAlerts)
-      .filter(([, active]) => active)
-      .map(([item]) => item)
-    if (alerts.length > 0) {
-      reminders.push({
-        task: {
-          id: 'restock-alert',
-          title: `Restock needed: ${alerts.join(', ')}`,
-          offsetHours: 0,
-          status: 'not_started',
-        },
-        eventName: 'Live Party',
-        dueDate: now,
-        hoursUntilDue: 0,
-      })
-    }
+  const alerts = RESTOCK_KEYS.filter((key) => state.live.restockAlerts[key])
+  if (alerts.length > 0) {
+    reminders.push({
+      task: {
+        id: 'restock-alert',
+        title: `Restock needed: ${alerts.map((key) => RESTOCK_LABELS[key].toLowerCase()).join(', ')}`,
+        offsetHours: 0,
+        status: 'not_started',
+      },
+      eventName: 'Live Party',
+      dueDate: now,
+      hoursUntilDue: 0,
+    })
   }
 
   return reminders.sort((a, b) => a.hoursUntilDue - b.hoursUntilDue)

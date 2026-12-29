@@ -28,10 +28,9 @@ describe('buildDrinkSuggestions', () => {
 })
 
 describe('buildTimelineTasks', () => {
-  it('returns 4 default tasks', () => {
-    const tasks = buildTimelineTasks()
-    expect(tasks).toHaveLength(4)
-    expect(tasks.map((t) => t.offsetHours)).toEqual([-48, -24, -6, -2])
+  it('covers the days before and the night itself, in order', () => {
+    const offsets = buildTimelineTasks().map((t) => t.offsetHours)
+    expect(offsets).toEqual([-48, -24, -6, -2, 0, 1, 2, 4])
   })
 })
 
@@ -61,7 +60,8 @@ describe('applyEngines', () => {
       ...defaultPartyState,
       timeline: { tasks: [] },
     })
-    expect(state.timeline.tasks.length).toBe(4)
+    expect(state.timeline.tasks.some((task) => task.offsetHours < 0)).toBe(true)
+    expect(state.timeline.tasks.some((task) => task.offsetHours >= 0)).toBe(true)
   })
 
   it('preserves existing timeline tasks', () => {

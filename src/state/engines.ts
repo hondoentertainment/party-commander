@@ -107,6 +107,10 @@ export function buildTimelineTasks(): TimelineTask[] {
     { id: 't-24', title: 'Finalize menu + order items', offsetHours: -24, status: 'not_started' },
     { id: 't-6', title: 'Set up decor + chill drinks', offsetHours: -6, status: 'not_started' },
     { id: 't-2', title: 'Ice, cups, and mixers on deck', offsetHours: -2, status: 'not_started' },
+    { id: 't0', title: 'Doors open: music on, greet people', offsetHours: 0, status: 'not_started' },
+    { id: 't+1', title: 'Check ice, cups, and bathroom', offsetHours: 1, status: 'not_started' },
+    { id: 't+2', title: 'Start the main game or toast', offsetHours: 2, status: 'not_started' },
+    { id: 't+4', title: 'Last call, water out, trash bags', offsetHours: 4, status: 'not_started' },
   ]
 }
 

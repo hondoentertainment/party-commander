@@ -30,7 +30,7 @@ const SIDEBAR_GROUPS: { label: string; ids: ModuleId[] }[] = [
 ]
 
 /** Priority items for mobile bottom nav (the rest go in "More") */
-const MOBILE_PRIORITY_IDS: ModuleId[] = ['home', 'timeline', 'budget', 'invites', 'music']
+const MOBILE_PRIORITY_IDS: ModuleId[] = ['home', 'timeline', 'budget', 'invites', 'live']
 
 function NavItem({
   item,
@@ -74,7 +74,7 @@ function NavItem({
           ? 'bg-emerald-500/15 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.2)]'
           : 'text-slate-400 hover:bg-white/5 hover:text-white',
         layout === 'bottom' ? 'flex-1' : '',
-        layout === 'sidebar' ? 'md:min-h-0 md:min-w-0' : '',
+        layout === 'sidebar' ? 'md:justify-start' : '',
       )}
     >
       <Icon

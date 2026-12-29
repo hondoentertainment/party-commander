@@ -2,7 +2,7 @@ import { useParty } from '../../state/PartyContext'
 import { cn } from '../../components/ui/utils'
 import { Card, CardTitle } from '../../components/ui/Card'
 import { Input } from '../../components/ui/Input'
-import type { Theme } from '../../state/types'
+import type { PartyCore, Theme } from '../../state/types'
 
 const PARTY_CONCEPTS: Theme[] = [
   'Classic',
@@ -17,6 +17,14 @@ const PARTY_CONCEPTS: Theme[] = [
 
 export function PlanPage() {
   const { state, dispatch } = useParty()
+
+  // Older saves hold a date with no time, which the picker would show as empty.
+  const startValue =
+    state.core.date && !state.core.date.includes('T') ? `${state.core.date}T00:00` : state.core.date
+
+  const updateBasics = (payload: Partial<PartyCore>) => {
+    dispatch({ type: 'update_core', payload })
+  }
 
   const setTheme = (theme: Theme) => {
     dispatch({
@@ -33,8 +41,44 @@ export function PlanPage() {
     <div className="space-y-6 pb-20 md:pb-0">
       <h3 className="text-2xl font-semibold text-white">Plan</h3>
       <p className="text-sm text-slate-300">
-        Pick a party concept for your event. This sets the vibe for drinks and decor.
+        Name the party, say when and where, and pick the concept that sets the drinks and decor.
       </p>
+
+      <Card>
+        <CardTitle>The basics</CardTitle>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <label className="text-sm text-slate-300 md:col-span-2">
+            Party name
+            <Input
+              value={state.core.name}
+              onChange={(e) => updateBasics({ name: e.target.value })}
+              className="mt-2"
+              placeholder="Sam's birthday"
+            />
+          </label>
+          <label className="text-sm text-slate-300">
+            Starts
+            <Input
+              type="datetime-local"
+              value={startValue}
+              onChange={(e) => updateBasics({ date: e.target.value })}
+              className="mt-2"
+            />
+          </label>
+          <label className="text-sm text-slate-300">
+            Where
+            <Input
+              value={state.core.location}
+              onChange={(e) => updateBasics({ location: e.target.value })}
+              className="mt-2"
+              placeholder="Rooftop, 5th floor"
+            />
+          </label>
+        </div>
+        <p className="mt-4 text-xs text-slate-500">
+          The start time drives the timeline, calendar exports, and the Live page.
+        </p>
+      </Card>
 
       <Card>
         <CardTitle>Party concepts</CardTitle>

@@ -107,11 +107,11 @@ export function addLocalParty(row: LocalPartyRow): void {
   saveLocalParties(rows)
 }
 
-export function updateLocalParty(partyId: string, state: unknown): void {
+export function updateLocalParty(partyId: string, state: unknown, name?: string): void {
   const rows = getLocalParties()
   const idx = rows.findIndex((r) => r.id === partyId)
   if (idx < 0) return
-  rows[idx] = { ...rows[idx], state, updated_at: new Date().toISOString() }
+  rows[idx] = { ...rows[idx], name: name || rows[idx].name, state, updated_at: new Date().toISOString() }
   saveLocalParties(rows)
 }
 

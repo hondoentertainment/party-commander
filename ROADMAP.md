@@ -65,7 +65,7 @@ Events: `/events` redirects to `/event/:currentPartyId/events` when a party is a
 
 ### 2.2 UI Components
 
-All module pages live in `src/pages/ModulePages.tsx` (single ~4,010-line file). Each module exports its page component:
+Module pages live in `src/pages/modules/`, one file each. Each module exports its page component:
 
 - `BudgetPage`, `PlanPage`, `InvitesPage`, `EventsPage`, `LeadsPage`, `MenuPage`
 - `DrinksPage`, `DecorPage`, `CleaningPage`, `TimelinePage`, `MusicPage`, `GamesPage`
