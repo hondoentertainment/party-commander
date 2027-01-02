@@ -95,6 +95,18 @@ export function buildRunOfNight(tasks: TimelineTask[], partyDate: string, now: D
   }
 }
 
+/** Moves everything still to do by this many minutes, for a night that is running late. */
+export function shiftOpenTasks(tasks: TimelineTask[], minutes: number): TimelineTask[] {
+  return tasks.map((task) =>
+    task.status === 'done' ? task : { ...task, offsetHours: task.offsetHours + minutes / 60 },
+  )
+}
+
+/** Tasks whose time has come, soonest due last. */
+export function dueNow(night: RunOfNight): NightTask[] {
+  return [...night.overdue, ...night.upcoming].filter((task) => task.minutesUntilDue <= 0)
+}
+
 export interface HeadCount {
   expected: number
   /** People through the door, plus-ones included. */

@@ -7,8 +7,9 @@ import { Card, CardTitle } from '../../components/ui/Card'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { Input } from '../../components/ui/Input'
 import { RunOfNightCard } from '../../components/RunOfNightCard'
+import { useCues } from '../../hooks/useCues'
 import { useRunOfNight } from '../../hooks/useRunOfNight'
-import { headCount, playlistForNow } from '../../services/runOfNight'
+import { headCount, playlistForNow, shiftOpenTasks } from '../../services/runOfNight'
 import { RESTOCK_KEYS, RESTOCK_LABELS, type RestockKey } from '../../state/restock'
 
 const RESTOCK_ICONS: Record<RestockKey, string> = {
@@ -24,9 +25,11 @@ export function LivePage() {
   const { state, dispatch } = useParty()
   const [confirmingRemove, setConfirmingRemove] = useState<string | null>(null)
   const [note, setNote] = useState('')
+  const [shifted, setShifted] = useState(0)
 
   const { eventId } = useParams()
   const night = useRunOfNight()
+  const cues = useCues(night)
   const playlist = playlistForNow(state.music, night)
   const people = headCount(state)
 
@@ -39,6 +42,11 @@ export function LivePage() {
         ),
       },
     })
+  }
+
+  const shift = (minutes: number) => {
+    dispatch({ type: 'update_timeline', payload: { tasks: shiftOpenTasks(state.timeline.tasks, minutes) } })
+    setShifted((total) => total + minutes)
   }
 
   const toggleAlert = (key: RestockKey) => {
@@ -75,6 +83,41 @@ export function LivePage() {
       <p className="text-sm text-slate-300">What to do next, who is here, and what is running low.</p>
 
       <RunOfNightCard night={night} onDone={markTaskDone} />
+
+      {(night.phase === 'before' || night.phase === 'live') && (
+        <Card>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <CardTitle>{cues.on ? 'Cues are on' : 'Call out each task'}</CardTitle>
+              <p className="mt-1 text-sm text-slate-400">
+                {cues.on
+                  ? cues.screenStaysOn
+                    ? 'This phone stays awake and chimes when something is due.'
+                    : 'Chimes when something is due. This browser can’t keep the screen on, so turn off auto-lock.'
+                  : 'Keeps the screen on and chimes when something is due. Works without signal.'}
+              </p>
+            </div>
+            <Button type="button" variant={cues.on ? 'outline' : undefined} onClick={cues.toggle} aria-pressed={cues.on}>
+              {cues.on ? 'Turn off' : 'Turn on cues'}
+            </Button>
+          </div>
+          {night.overdue.length + night.upcoming.length > 0 && (
+            <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/5 pt-4">
+              <p className="text-sm text-slate-300">Running late? Move everything left.</p>
+              {[15, 30].map((minutes) => (
+                <Button key={minutes} type="button" variant="outline" onClick={() => shift(minutes)}>
+                  {minutes} min later
+                </Button>
+              ))}
+              {shifted !== 0 && (
+                <Button type="button" variant="ghost" onClick={() => shift(-shifted)}>
+                  Undo {shifted} min
+                </Button>
+              )}
+            </div>
+          )}
+        </Card>
+      )}
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card>

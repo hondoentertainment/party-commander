@@ -19,6 +19,8 @@ export interface PartyCore {
   location: string
   /** Set when user completes onboarding wizard; hides the wizard even before party is created */
   onboardingComplete?: boolean
+  /** The party-planner event this party came from */
+  plannerUrl?: string
 }
 
 export interface Invites {

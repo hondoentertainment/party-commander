@@ -2,11 +2,11 @@
 
 A run-the-night app for whoever is hosting. Plan the party, then keep one page open on your phone that says what is due now, who has arrived, and what is running low. It works with no account and keeps everything on your device.
 
-**How it differs from [party-planner](https://github.com/hondoentertainment/party-planner):** party-planner is for the weeks before, with guest pages, RSVPs, and a shared workspace. This one is for the host on the night, and needs no sign-up.
+**Works with [party-planner](https://github.com/hondoentertainment/party-planner).** party-planner is for the weeks before: guest pages, RSVPs, shared planning. In the last week its Overview offers **Run the night**, which opens this app with the door list and day-of tasks. Afterwards, Post-party sends the head count back, and party-planner uses it to plan the next one. The event travels inside the link, so neither app needs the other's database. This app also works alone, with no sign-up.
 
 ## What it does
 
-- **Live**: a countdown, then the timeline against the clock. Late tasks are split from what is next, with one tap to mark each done. Shows the playlist for this part of the night, the head count with plus-ones, and restock flags that co-hosts see too.
+- **Live**: a countdown, then the timeline against the clock. Late tasks are split from what is next, with one tap to mark each done. Shows the playlist for this part of the night, the head count with plus-ones, and restock flags that co-hosts see too. **Cues** keep the screen on and chime as each task comes due, and one tap moves everything left when the night runs late. Works offline once opened.
 - **Plan**: name, start time, place, and theme. The start time drives the timeline, calendar exports, and Live.
 - **Timeline, budget, invites, team roles, food, drinks, decor, cleaning, music, games, venue, entry, photos, post-party**: one page each. Any of them can be switched off by an admin.
 

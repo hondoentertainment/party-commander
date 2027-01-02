@@ -12,6 +12,7 @@ const AuthCallback = lazy(() => import('./pages/AuthCallback').then((module) => 
 const ResetPassword = lazy(() => import('./pages/ResetPassword').then((module) => ({ default: module.ResetPassword })))
 const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })))
 const InvitePage = lazy(() => import('./pages/InvitePage').then((module) => ({ default: module.InvitePage })))
+const ImportPage = lazy(() => import('./pages/ImportPage').then((module) => ({ default: module.ImportPage })))
 const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })))
 const GlobalDashboard = lazy(() => import('./pages/GlobalDashboard').then((module) => ({ default: module.GlobalDashboard })))
 const ProfilePage = lazy(() => import('./pages/ProfilePage').then((module) => ({ default: module.ProfilePage })))
@@ -58,6 +59,7 @@ function App() {
         <Route path="/auth/callback" element={<AuthCallback />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/invite/party/:token" element={<InvitePage />} />
+        <Route path="/import" element={<ImportPage />} />
         <Route element={<AppShell />}>
           <Route element={<AuthGate />}>
             <Route element={<ModuleGuard />}>
