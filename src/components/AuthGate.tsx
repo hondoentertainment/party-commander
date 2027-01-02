@@ -4,7 +4,7 @@ import { supabase, AuthService } from '../services/auth'
 import { Card } from './ui/Card'
 import { Button } from './ui/Button'
 import { Input } from './ui/Input'
-import { Sparkles, Lock, Loader2, ShieldCheck, Mail, MailCheck, ShieldX } from 'lucide-react'
+import { Sparkles, Lock, Loader2, Mail, MailCheck, ShieldX } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useParty } from '../state/PartyContext'
 import { isGuestModeEnabled, setGuestModeEnabled } from '../state/storage'
@@ -544,17 +544,6 @@ export function AuthGate() {
                         </div>
                     </div>
                 </Card>
-
-                <div className="mt-8 flex items-center justify-center gap-6 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600">
-                    <div className="flex items-center gap-2">
-                        <ShieldCheck className="size-3" />
-                        AES-256 Validated
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <ShieldCheck className="size-3" />
-                        Supabase Secure
-                    </div>
-                </div>
             </motion.div>
         </div>
     )

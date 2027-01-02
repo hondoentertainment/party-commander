@@ -16,6 +16,7 @@ import { EventService } from '../services/events'
 import { useToast } from '../context/ToastContext'
 import { defaultPartyState } from './defaults'
 import { applyEngines } from './engines'
+import { applyPlannerParty, type PlannerParty } from '../services/plannerLink'
 import { mergeStoredWithDefaults, reducer, type PartyAction } from './reducer'
 import { getLastPartyId, getLocalParties, addLocalParty, updateLocalParty, isLocalParty, loadState, saveState, setLastPartyId } from './storage'
 import { RESTOCK_LABELS } from './restock'
@@ -55,7 +56,9 @@ type PartyContextValue = {
   parties: PartyRow[]
   partyLoading: boolean
   switchParty: (id: string) => Promise<void>
-  createParty: (useCurrentState?: boolean) => Promise<string>
+  createParty: (useCurrentState?: boolean, start?: PartyState) => Promise<string>
+  /** Adds a party-planner event, or refreshes the party already made from it. */
+  openPlannerParty: (incoming: PlannerParty) => Promise<string>
   refreshParties: () => Promise<void>
 }
 
@@ -126,9 +129,9 @@ export function PartyProvider({ children }: { children: React.ReactNode }) {
   )
 
   const createParty = useCallback(
-    async (useCurrentState = true): Promise<string> => {
+    async (useCurrentState = true, start?: PartyState): Promise<string> => {
       const user = state.auth.user as { id: string } | null
-      const initialState = useCurrentState ? state : { ...defaultPartyState, core: { ...defaultPartyState.core, name: '' }, auth: state.auth }
+      const initialState = start ? { ...start, auth: state.auth } : useCurrentState ? state : { ...defaultPartyState, core: { ...defaultPartyState.core, name: '' }, auth: state.auth }
       const localOwnerKey = partyProfile?.id ?? (user?.id ? `local:${user.id}` : 'local')
 
       // Try Supabase first if we have a real profile
@@ -170,6 +173,24 @@ export function PartyProvider({ children }: { children: React.ReactNode }) {
       return id
     },
     [partyProfile, state]
+  )
+
+  const openPlannerParty = useCallback(
+    async (incoming: PlannerParty): Promise<string> => {
+      const existing = parties.find(
+        (party) => (party.state as Partial<PartyState> | null)?.core?.plannerUrl === incoming.url,
+      )
+      if (!existing) return createParty(false, applyPlannerParty(defaultPartyState, incoming))
+
+      const row = getLocalParties().find((party) => party.id === existing.id) ?? (await PartyService.get(existing.id))
+      if (!row) throw new Error('Party not found')
+      const current = mergeStoredWithDefaults(row.state as Partial<PartyState>)
+      setCurrentPartyId(existing.id)
+      setLastPartyId(existing.id)
+      dispatch({ type: 'set_state', payload: { ...applyPlannerParty(current, incoming), auth: state.auth } })
+      return existing.id
+    },
+    [parties, createParty, state.auth],
   )
 
   // Auth state change + bootstrap getSession (prevents infinite spinner if callback is delayed)
@@ -406,6 +427,7 @@ export function PartyProvider({ children }: { children: React.ReactNode }) {
       partyLoading,
       switchParty,
       createParty,
+      openPlannerParty,
       refreshParties,
     }),
     [
@@ -416,6 +438,7 @@ export function PartyProvider({ children }: { children: React.ReactNode }) {
       partyLoading,
       switchParty,
       createParty,
+      openPlannerParty,
       refreshParties,
     ]
   )

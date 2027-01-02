@@ -3,11 +3,13 @@ import { defaultPartyState } from '../state/defaults'
 import type { TimelineTask } from '../state/types'
 import {
   buildRunOfNight,
+  dueNow,
   formatMinutes,
   formatPartyDate,
   headCount,
   parsePartyDate,
   playlistForNow,
+  shiftOpenTasks,
 } from './runOfNight'
 
 const task = (id: string, offsetHours: number, status: TimelineTask['status'] = 'not_started') => ({
@@ -113,5 +115,15 @@ describe('playlistForNow', () => {
 
   it('never offers something that is not a web address', () => {
     expect(linkAt(at('05T21:00'))).toBe('https://music.example/main')
+  })
+})
+
+describe('running late', () => {
+  it('moves only what is left, and knows what is due', () => {
+    const tasks = [task('ice', -2, 'done'), task('doors', 0), task('cake', 1)]
+    expect(dueNow(buildRunOfNight(tasks, START, at('05T19:00'))).map((t) => t.id)).toEqual(['doors'])
+    const later = shiftOpenTasks(tasks, 15)
+    expect(later.map((t) => t.offsetHours)).toEqual([-2, 0.25, 1.25])
+    expect(dueNow(buildRunOfNight(later, START, at('05T19:00')))).toEqual([])
   })
 })

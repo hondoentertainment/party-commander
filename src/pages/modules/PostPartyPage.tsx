@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParty } from '../../state/PartyContext'
+import { headCount } from '../../services/runOfNight'
 import { Star } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { Card, CardTitle } from '../../components/ui/Card'
@@ -24,6 +25,7 @@ type PostPartyConfirming =
 
 export function PostPartyPage() {
   const { state, dispatch } = useParty()
+  const people = headCount(state)
   const [confirmingRemove, setConfirmingRemove] = useState<PostPartyConfirming>(null)
   const [cleanupItem, setCleanupItem] = useState('')
   const [leftoverItem, setLeftoverItem] = useState('')
@@ -101,6 +103,21 @@ export function PostPartyPage() {
     <div className="space-y-6 pb-20 md:pb-0">
       <h3 className="text-2xl font-semibold text-white">Post-Party Wrap</h3>
       <p className="text-sm text-slate-300">Capture what worked and save favorites.</p>
+
+      {state.core.plannerUrl && people.arrived > 0 && (
+        <Card>
+          <CardTitle>{people.arrived} people came</CardTitle>
+          <p className="mt-2 text-sm text-slate-300">
+            Send the head count back to Party Planner. It uses it to work out how much to buy next time.
+          </p>
+          <a
+            href={`${state.core.plannerUrl}/wrap-up?came=${people.arrived}`}
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-emerald-500/20 px-4 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/30"
+          >
+            Finish in Party Planner
+          </a>
+        </Card>
+      )}
 
       <Card>
         <CardTitle>Cleanup checklist</CardTitle>
